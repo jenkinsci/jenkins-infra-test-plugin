@@ -1,8 +1,10 @@
 = jenkins-infra-test
 
-Used only for testing the Jenkins Project infrastructure is working correctly for release and mirroring. +
+Used only for testing that the Jenkins Project infrastructure works correctly for incrementals, release and mirroring.
 
 NOTE: Anyone can request access to this plugin via repository-permission-updater if they're working in this area.
+
+
 
 == Testing jenkins-infra/pipeline-library pull request changes
 
@@ -17,7 +19,18 @@ By opening a pull request on this repos with the following content, you'll be ab
   buildPlugin(
     useContainerAgent: true,
     configurations: [
-      [platform: 'linux', jdk: 21],
+      [platform: 'linux', jdk: 25],
       [platform: 'windows', jdk: 17],
   ])
+----
+
+== Simulating test failures
+
+The `FailureSimulationTest#testFailureSimulation` test can be used to verify that CI pipelines correctly handle test failures and JUnit reports.
+
+By default, the test passes. To deliberately fail it, pass the `simulateTestFailure` Maven system property:
+
+[source,bash]
+----
+mvn test -DsimulateTestFailure=true
 ----
